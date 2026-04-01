@@ -1,0 +1,55 @@
+<template>
+    <lightning-card title="Quiz App">
+        <form class="slds-p-around_medium">
+        </form>
+        <div class="slds-m-around_medium">
+            <div class="slds-m-bottom_medium">
+                <strong>Answer the below Questions correctly!</strong>
+            </div>
+            <form class="slds-p-around_medium">
+                <template for:each={Questions} for:item="que">
+                    <div key ={que.Qno} class="slds-m-bottom_small slds-p-around_small slds-border_bottom slds-border_color_light">
+                        <div>
+                            <strong>{que.Qno} - {que.Question}</strong>
+                        </div>
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-4">
+                                <div class="slds-p-around_x-small" style="word-break: break-word;">
+                                    <input  class="slds-m-right_small" type="radio" name={que.Qno} value="A" onchange={handleChange}/>
+                                    {que.choices.A}
+                                </div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-4">
+                                <div class="slds-p-around_x-small" style="word-break: break-word;">
+                                    <input class="slds-m-right_small" type="radio" name={que.Qno} value="B" onchange={handleChange}/>
+                                    {que.choices.B}
+                                </div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-4">
+                                <div class="slds-p-around_x-small" style="word-break: break-word;">
+                                    <input class="slds-m-right_small" type="radio" name={que.Qno} value="C" onchange={handleChange}/>
+                                    {que.choices.C}
+                                </div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-4">
+                                <div class="slds-p-around_x-small" style="word-break: break-word;">
+                                    <input class="slds-m-right_small" type="radio" name={que.Qno} value="D" onchange={handleChange}/>
+                                    {que.choices.D}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+                <lightning-button class="slds-m-top_small  slds-m-left_small" variant="brand" type="submit" label="Submit" disabled={isDisabled} onclick={handleSubmit}></lightning-button>
+                <lightning-button class="slds-m-left_small" variant="neutral" type="reset" label="Reset" onclick={handleReset}></lightning-button>
+            </form>
+            <template if:true={isSubmitted}>
+                <div class="slds-m-bottom_medium">
+                    <div class={resultStyle}>
+                        <strong>Your Score is: {correctAnswers} / {Questions.length}</strong>
+                    </div>      
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
